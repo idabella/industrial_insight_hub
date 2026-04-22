@@ -1,172 +1,234 @@
-# Industrial Insight Hub (IKB)
+<div align="center">
 
-> Real-time IIoT monitoring platform — machines, alerts, knowledge base, and AI-powered diagnostics.
+# 🏭 Industrial Insight Hub
+
+**Real-time IIoT monitoring platform with AI-powered diagnostics**
+
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
+[![Gemini](https://img.shields.io/badge/Gemini-AI-8E75B2?style=flat-square&logo=google)](https://ai.google.dev)
+
+</div>
 
 ---
 
-## Project Structure
+## Overview
+
+Industrial Insight Hub (IKB) is a full-stack monorepo for monitoring industrial machinery in real time. It combines a modern React dashboard with a Python REST API, a SQLite database, and a Google Gemini–powered AI assistant that can diagnose machine faults, search the knowledge base, and recommend corrective actions.
+
+| Page | What it does |
+|------|-------------|
+| **Dashboard** | Live KPIs, vibration chart, machine table, AI insights feed |
+| **Machines** | Sensor cards (temp · vibration · RPM · pressure) with a detail drawer |
+| **Alerts** | Active / acknowledged / resolved alert queue with one-click actions |
+| **Knowledge Base** | Searchable FMEA reports, SOPs, procedures, and incident logs |
+| **AI Chat** | Conversational assistant with live sensor context injection |
+| **Settings** | Integrations, AI model config, notification preferences |
+
+---
+
+## Repository Layout
 
 ```
 industrial-insight-hub/
-├── frontend/                  ← React + TanStack Router + Tailwind SPA
+│
+├── frontend/                   # React + TanStack Router SPA
 │   ├── src/
-│   │   ├── routes/            ← File-based pages (Dashboard, Machines, Alerts, Chat, KB, Settings)
-│   │   ├── components/        ← AppShell, StatusBadge, shadcn/ui
+│   │   ├── routes/             # File-based pages
+│   │   │   ├── index.tsx       # Dashboard
+│   │   │   ├── machines.tsx    # Machine management
+│   │   │   ├── alerts.tsx      # Alert queue
+│   │   │   ├── chat.tsx        # AI assistant
+│   │   │   ├── knowledge-base.tsx
+│   │   │   └── settings.tsx
+│   │   ├── components/         # AppShell, StatusBadge, shadcn/ui
 │   │   ├── lib/
-│   │   │   ├── api.ts         ← Typed API client (fetches from backend)
-│   │   │   ├── mock-data.ts   ← Original mock data (kept as reference)
-│   │   │   └── utils.ts
-│   │   ├── hooks/
+│   │   │   ├── api.ts          # Typed API client → all backend calls
+│   │   │   └── mock-data.ts    # Seed reference (not used at runtime)
 │   │   └── styles.css
 │   ├── package.json
 │   ├── vite.config.ts
 │   ├── tsconfig.json
-│   └── .env                   ← VITE_API_URL=http://localhost:8000
+│   └── .env                    # VITE_API_URL=http://localhost:8000
 │
-├── backend/                   ← Python FastAPI REST API + AI Chat
-│   ├── main.py                ← App entry point, CORS, startup
-│   ├── database.py            ← SQLite engine + session factory
-│   ├── models.py              ← SQLModel table definitions
-│   ├── seed.py                ← Seeds the DB on first run
+├── backend/                    # Python FastAPI + SQLite + Gemini
+│   ├── main.py                 # App entry, CORS, startup hook
+│   ├── database.py             # SQLite engine & session factory
+│   ├── models.py               # SQLModel table definitions
+│   ├── seed.py                 # Auto-seeds DB on first run
 │   ├── routes/
-│   │   ├── machines.py        ← CRUD + simulated live sensor readings
-│   │   ├── alerts.py          ← Acknowledge / resolve / note actions
-│   │   ├── documents.py       ← Knowledge base search
-│   │   ├── dashboard.py       ← KPIs, vibration chart, insights, activity
-│   │   └── chat.py            ← Gemini AI chat with machine context
+│   │   ├── machines.py         # CRUD + live sensor noise simulation
+│   │   ├── alerts.py           # Acknowledge / resolve / add note
+│   │   ├── documents.py        # Knowledge base search
+│   │   ├── dashboard.py        # KPIs, vibration, insights, activity
+│   │   └── chat.py             # Gemini AI with machine context
 │   ├── requirements.txt
-│   └── .env                   ← GEMINI_API_KEY (copy from .env.example)
+│   ├── .env.example
+│   └── ikb.db                  # SQLite database (auto-created)
 │
-├── package.json               ← Monorepo root with convenience scripts
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Quick Start
+## Getting Started
 
-### 1 — Install dependencies
+### Prerequisites
+
+- **Node.js** ≥ 18 and **npm** ≥ 9
+- **Python** ≥ 3.11
+- A [Google Gemini API key](https://aistudio.google.com/app/apikey) *(optional — the app runs without it)*
+
+---
+
+### 1. Clone & install
 
 ```bash
-# Frontend
+# Frontend dependencies
 cd frontend
 npm install
 cd ..
 
-# Backend
+# Backend dependencies
 pip install -r backend/requirements.txt
 ```
 
-### 2 — Configure environment
+### 2. Configure environment
 
 ```bash
-# Frontend (already done — points to localhost:8000)
-# frontend/.env is pre-configured for local development
-
 # Backend AI chat (optional)
 copy backend\.env.example backend\.env
-# Then edit backend/.env and add your GEMINI_API_KEY
+# Open backend/.env and set:  GEMINI_API_KEY=your_key_here
+
+# Frontend is pre-configured — no changes needed for local dev
+# frontend/.env already contains: VITE_API_URL=http://localhost:8000
 ```
 
-### 3 — Run
+### 3. Run
 
-**Option A — run each in a separate terminal:**
+Open **two terminals** from the repo root:
 
 ```bash
-# Terminal 1 — Backend
+# Terminal 1 — Backend API  →  http://localhost:8000
 uvicorn backend.main:app --reload --port 8000
 
-# Terminal 2 — Frontend
+# Terminal 2 — Frontend     →  http://localhost:5173
 cd frontend && npm run dev
 ```
 
-**Option B — from the root (Windows):**
+> **First run:** the backend auto-creates `backend/ikb.db` and seeds it with
+> 6 machines, 3 alerts, 6 documents, 3 AI insights, and vibration time-series.
 
-```bash
-npm run backend    # starts FastAPI on :8000
-npm run frontend   # starts Vite on :5173
-```
-
-### 4 — Open the app
+### 4. Open
 
 | Service | URL |
 |---------|-----|
-| Frontend | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
+| App | http://localhost:5173 |
+| REST API | http://localhost:8000 |
 | Interactive API docs | http://localhost:8000/docs |
 
 ---
 
-## API Overview
+## API Reference
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/health` | Health check |
-| GET | `/api/machines` | List all machines (`?status=` `?type=`) |
-| GET | `/api/machines/{id}` | Single machine detail |
-| POST | `/api/machines` | Add a machine |
-| PATCH | `/api/machines/{id}` | Update machine |
-| DELETE | `/api/machines/{id}` | Delete machine |
-| GET | `/api/alerts` | List alerts (`?status=` `?severity=` `?machine=`) |
-| POST | `/api/alerts/{id}/acknowledge` | Acknowledge an alert |
-| POST | `/api/alerts/{id}/resolve` | Resolve an alert |
-| POST | `/api/alerts/{id}/note` | Add technician note |
-| GET | `/api/documents` | Search knowledge base (`?q=` `?category=`) |
-| GET | `/api/documents/{id}` | Single document |
-| GET | `/api/dashboard/kpis` | KPI summary card data |
-| GET | `/api/dashboard/vibration` | Vibration time-series (`?machine_id=`) |
-| GET | `/api/dashboard/insights` | AI insight cards |
-| GET | `/api/dashboard/activity` | Recent activity feed |
-| POST | `/api/chat` | AI chat with machine context |
+### Machines
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/machines` | List machines — filter with `?status=` `?type=` |
+| `GET` | `/api/machines/{id}` | Single machine with live sensor readings |
+| `POST` | `/api/machines` | Create a machine |
+| `PATCH` | `/api/machines/{id}` | Update machine fields |
+| `DELETE` | `/api/machines/{id}` | Remove a machine |
+
+### Alerts
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/alerts` | List alerts — filter with `?status=` `?severity=` `?machine=` |
+| `GET` | `/api/alerts/{id}` | Single alert detail |
+| `POST` | `/api/alerts/{id}/acknowledge` | Mark as acknowledged |
+| `POST` | `/api/alerts/{id}/resolve` | Mark as resolved |
+| `POST` | `/api/alerts/{id}/note` | Add a technician note |
+
+### Knowledge Base
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/documents` | Search docs — `?q=keyword` `?category=FMEA` |
+| `GET` | `/api/documents/{id}` | Single document |
+| `POST` | `/api/documents` | Add document metadata |
+
+### Dashboard
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/dashboard/kpis` | Active machines, alerts, efficiency rate, insight count |
+| `GET` | `/api/dashboard/vibration` | Time-series data — `?machine_id=m2` |
+| `GET` | `/api/dashboard/insights` | Latest AI insight cards |
+| `GET` | `/api/dashboard/activity` | Recent activity feed |
+
+### AI Chat
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/chat` | Send a message, receive a Gemini-powered response |
+
+**Chat request body:**
+```json
+{
+  "message": "Why is CNC Mill #3 vibrating?",
+  "machine_id": "m2",
+  "history": [
+    { "role": "user", "content": "..." },
+    { "role": "assistant", "content": "..." }
+  ]
+}
+```
 
 ---
 
 ## Tech Stack
 
 ### Frontend
-- **React 19** + **TypeScript**
-- **TanStack Router** (file-based routing)
-- **TanStack Query** (server state)
-- **Tailwind CSS v4** + **shadcn/ui** components
-- **Recharts** (sensor charts)
-- **Framer Motion** (animations)
+| | |
+|--|--|
+| **React 19** | UI library |
+| **TypeScript 5** | Type safety |
+| **TanStack Router** | File-based routing |
+| **TanStack Query** | Server-state caching |
+| **Tailwind CSS v4** | Utility-first styling |
+| **shadcn/ui** | Component library |
+| **Recharts** | Sensor & vibration charts |
+| **Framer Motion** | Micro-animations |
+| **Lucide Icons** | Icon set |
 
 ### Backend
-- **FastAPI** (REST API, auto OpenAPI docs)
-- **SQLModel** (ORM — SQLAlchemy + Pydantic)
-- **SQLite** (`backend/ikb.db` — zero-setup, swap for Postgres in prod)
-- **Google Gemini** (`gemini-2.0-flash`) for AI Chat
-- **Uvicorn** (ASGI server)
+| | |
+|--|--|
+| **FastAPI** | Async REST framework with auto OpenAPI docs |
+| **SQLModel** | Pydantic + SQLAlchemy ORM |
+| **SQLite** | Zero-setup database (`ikb.db`) |
+| **Google Gemini** | `gemini-2.0-flash` for AI chat |
+| **Uvicorn** | ASGI server |
 
 ---
 
-## AI Chat
+## Key Design Decisions
 
-The `/api/chat` endpoint uses **Google Gemini** to answer questions about machine health, incidents, and recommendations. It automatically:
+**Live sensor simulation** — Every `GET /api/machines` response adds ±3 % random noise to temperature, vibration, RPM, and pressure values, making the dashboard feel alive without a physical data source.
 
-- Injects the selected machine's live sensor data as context
-- Searches the knowledge base for relevant documents
-- Cites documents in the response
+**Graceful AI fallback** — If `GEMINI_API_KEY` is missing or invalid, the `/api/chat` endpoint returns a helpful stub message. The rest of the application is completely unaffected.
 
-Without a `GEMINI_API_KEY`, the endpoint returns a friendly stub message and the rest of the app works normally.
+**Typed API client** — `frontend/src/lib/api.ts` provides fully-typed wrappers for every endpoint. All frontend data fetching goes through `api.*` methods, keeping network logic in one place.
+
+**Zero-config database** — SQLite is used by default. To switch to PostgreSQL, change `DATABASE_URL` in `backend/database.py` to a Postgres connection string — no other code changes needed.
 
 ---
 
-## Database
+## Reset the Database
 
-SQLite database at `backend/ikb.db`. Auto-created and seeded on first backend startup with 6 machines, 3 alerts, 6 knowledge base documents, 3 AI insights, and 13 vibration data points.
-
-To reset and re-seed:
 ```bash
+# Delete the database file and restart — seed runs automatically
 del backend\ikb.db
 uvicorn backend.main:app --reload --port 8000
 ```
-
----
-
-## Development Notes
-
-- **Live sensor simulation** — every `GET /api/machines` response adds ±3% random noise to sensor values (temp, vibration, RPM, pressure) to simulate real-time telemetry.
-- **Frontend API client** — `frontend/src/lib/api.ts` provides fully-typed wrappers for every endpoint. Import `api` from `@/lib/api` instead of `@/lib/mock-data`.
-- **CORS** — the backend allows `localhost:5173` and `localhost:3000` out of the box.
