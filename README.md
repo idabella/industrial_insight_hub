@@ -213,17 +213,6 @@ cd frontend && npm run dev
 
 ---
 
-## Key Design Decisions
-
-**Live sensor simulation** — Every `GET /api/machines` response adds ±3 % random noise to temperature, vibration, RPM, and pressure values, making the dashboard feel alive without a physical data source.
-
-**Graceful AI fallback** — If `GEMINI_API_KEY` is missing or invalid, the `/api/chat` endpoint returns a helpful stub message. The rest of the application is completely unaffected.
-
-**Typed API client** — `frontend/src/lib/api.ts` provides fully-typed wrappers for every endpoint. All frontend data fetching goes through `api.*` methods, keeping network logic in one place.
-
-**Zero-config database** — SQLite is used by default. To switch to PostgreSQL, change `DATABASE_URL` in `backend/database.py` to a Postgres connection string — no other code changes needed.
-
----
 
 ## Reset the Database
 
